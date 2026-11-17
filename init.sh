@@ -7,6 +7,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/lib/setup.sh"
 source "${SCRIPT_DIR}/lib/nvm.sh"
 source "${SCRIPT_DIR}/lib/bundle.sh"
+source "${SCRIPT_DIR}/lib/claude.sh"
 source "${SCRIPT_DIR}/lib/npm.sh"
 source "${SCRIPT_DIR}/lib/skills.sh"
 source "${SCRIPT_DIR}/lib/vscode.sh"
@@ -21,6 +22,7 @@ main() {
   ensure_homebrew
   setup_nvm
   install_bundle
+  install_claude_code
   install_npm_packages
   install_skills
   install_vscode_extensions

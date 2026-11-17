@@ -123,6 +123,9 @@ ${start_marker}
 export DISABLE_OPENCOLLECTIVE=1
 export ADBLOCK=1
 
+# Claude Code and other user-local binaries
+export PATH="\$HOME/.local/bin:\$PATH"
+
 # NVM
 export NVM_DIR="\$HOME/.nvm"
 [[ -s "\$NVM_DIR/nvm.sh" ]] && \. "\$NVM_DIR/nvm.sh"
@@ -136,7 +139,7 @@ alias .....='../../../..'
 alias ......='../../../../..'
 
 # Other alias'
-alias lfg="codex --yolo"
+alias lfg="claude --dangerously-skip-permissions"
 alias code="/opt/homebrew/bin/code"
 alias update="brew update && brew upgrade"
 ${end_marker}

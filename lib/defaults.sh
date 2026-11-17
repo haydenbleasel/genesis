@@ -4,8 +4,8 @@
 configure_defaults() {
   echo "Configuring macOS defaults..."
 
-  # Finder: default to column view
-  defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
+  # Finder: default to list view
+  defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 
   # Dock: tile size
   defaults write com.apple.dock tilesize -int 61

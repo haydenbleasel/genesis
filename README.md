@@ -23,6 +23,7 @@ The script is designed to be rerun. It skips installed Homebrew formulae, casks,
 - Installs Homebrew if it is missing, then runs `brew update` and `brew upgrade`
 - Installs `nvm`, then installs and activates Node.js `24`
 - Installs the Homebrew formulae, casks, fonts, and Mac App Store apps listed in [`Brewfile`](Brewfile) via `brew bundle`
+- Installs Claude Code with its native installer via [`lib/claude.sh`](lib/claude.sh)
 - Installs the npm packages listed in [`lib/npm.sh`](lib/npm.sh)
 - Installs the VS Code extensions listed in [`lib/vscode.sh`](lib/vscode.sh)
 - Applies the macOS `defaults` listed in [`lib/defaults.sh`](lib/defaults.sh)
