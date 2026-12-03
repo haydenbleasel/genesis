@@ -19,6 +19,11 @@ export PATH="\$HOME/.local/bin:\$PATH"
 
 # VS Code
 export PATH="\$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+
+# nvm (its installer, run from bash, only edits bash's files), so node and
+# npx are on PATH, including for apps that start MCP servers
+export NVM_DIR="\$HOME/.nvm"
+[ -s "\$NVM_DIR/nvm.sh" ] && . "\$NVM_DIR/nvm.sh"
 # <<< genesis <<<
 EOF
   echo "✓ .zprofile configured"
@@ -44,6 +49,12 @@ export BIOME_THREADS=2
 
 # Genesis CLI
 genesis() { bash "${genesis_dir}/init.sh" "\$@"; }
+
+# nvm, for shells that skipped ~/.zprofile (non-login terminals)
+if ! command -v nvm >/dev/null 2>&1; then
+  export NVM_DIR="\$HOME/.nvm"
+  [ -s "\$NVM_DIR/nvm.sh" ] && . "\$NVM_DIR/nvm.sh"
+fi
 # <<< genesis <<<
 EOF
   echo "✓ .zshrc configured"
