@@ -30,6 +30,7 @@ main() {
   configure_zsh "${SCRIPT_DIR}"
   configure_macos
   configure_mcp
+  configure_claude_settings
   install_skills
   install_vscode_extensions
   configure_vscode_settings
