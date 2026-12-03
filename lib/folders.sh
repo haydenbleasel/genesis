@@ -1,6 +1,7 @@
 configure_folders() {
-  # Conductor and T3 Code manage their own repos and worktrees (~/conductor, ~/.t3).
-  # ~/Code is for everything else: quick hacks and projects outside those tools.
-  mkdir -p "$HOME/Code"
-  echo "✓ ~/Code ready"
+  # ~/repos holds every repo, side by side, including the Home Repo
+  # (home-repo) that points at the rest. Conductor and T3 Code keep their
+  # own worktrees (~/conductor, ~/.t3).
+  mkdir -p "$HOME/repos"
+  echo "✓ ~/repos ready"
 }

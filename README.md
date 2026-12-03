@@ -74,7 +74,7 @@ The script is designed to be rerun. It skips installed Homebrew formulae, casks,
 - Installs the Mac App Store apps listed in [`lib/mas.sh`](lib/mas.sh)
 - Asks before installing the large or situational apps in [`lib/optional-apps.sh`](lib/optional-apps.sh): Docker Desktop, and Microsoft work apps (Outlook, Teams, Word, Excel, PowerPoint). Skips the question when they're already installed
 - Offers to uninstall the preinstalled Apple apps listed in [`lib/uninstall.sh`](lib/uninstall.sh): GarageBand (with its own data; Apple Loops stay for Logic Pro), iMovie, Keynote, Numbers and Pages
-- Creates `~/Code` for projects outside Conductor and T3 Code via [`lib/folders.sh`](lib/folders.sh)
+- Creates `~/repos`, where every repo lives side by side, via [`lib/folders.sh`](lib/folders.sh)
 - Configures the Dock order listed in [`lib/dock.sh`](lib/dock.sh)
 - Updates `.zprofile` and `.zshrc` using [`lib/zsh.sh`](lib/zsh.sh), adding Homebrew, `~/.local/bin`, the VS Code `code` CLI and nvm's Node to `$PATH`, a full-path prompt, `autocd`, case-insensitive tab completion, `BIOME_THREADS=2`, and a `genesis` shell function so you can rerun the script from any terminal
 - Applies macOS system preferences via [`lib/macos.sh`](lib/macos.sh): Dock auto-hide, desktop widgets hidden, the Raycast Glaze 2 wallpaper, Photos not opening when an iPhone is plugged in, an optional prompt that opens iCloud settings to keep iCloud Photos off, Finder path/status bars, Spotlight disabled (Raycast), natural scrolling off, minimize into app icon, and no `.DS_Store` on network or USB volumes
