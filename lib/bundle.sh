@@ -11,7 +11,9 @@ install_bundle() {
 
   echo "Installing Brewfile..."
   # Trust the third-party bun tap so brew bundle won't fail when HOMEBREW_REQUIRE_TAP_TRUST is set
-  brew trust --tap oven-sh/bun
+  if ! brew trust --tap oven-sh/bun; then
+    echo "Could not trust the oven-sh/bun tap; continuing"
+  fi
   if ! brew bundle --file="${brewfile}"; then
     echo "Some Brewfile entries failed (Mac App Store sign-in is the most common cause); rerun Genesis after resolving"
   fi

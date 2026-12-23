@@ -36,6 +36,8 @@ install_vscode_extensions() {
       continue
     fi
 
-    code --install-extension "${extension}"
+    if ! code --install-extension "${extension}"; then
+      echo "Failed to install ${extension}; continuing"
+    fi
   done
 }

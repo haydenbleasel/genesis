@@ -11,5 +11,4 @@ configure_git_defaults() {
   echo "Configuring git defaults..."
   git config --global init.defaultBranch main
   git config --global push.autoSetupRemote true
-  git config --global core.ignoreCase false
 }

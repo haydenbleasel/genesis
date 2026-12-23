@@ -16,7 +16,7 @@ Or from the repository root:
 bash ./init.sh
 ```
 
-The script is designed to be rerun. It skips installed Homebrew formulae, casks, and App Store apps when possible.
+The script is designed to be rerun. It upgrades existing Homebrew packages, installs anything missing, and continues past individual package failures where possible.
 
 ## What it does
 

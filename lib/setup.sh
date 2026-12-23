@@ -36,8 +36,12 @@ ensure_homebrew() {
   fi
 
   echo "Updating Homebrew..."
-  brew update
+  if ! brew update; then
+    echo "Homebrew update failed; continuing"
+  fi
 
-  echo "Upgrading installed formulae..."
-  brew upgrade
+  echo "Upgrading installed formulae and casks..."
+  if ! brew upgrade; then
+    echo "Some Homebrew upgrades failed; continuing"
+  fi
 }

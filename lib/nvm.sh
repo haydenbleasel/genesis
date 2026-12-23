@@ -6,7 +6,8 @@ setup_nvm() {
 
   if [[ ! -s "${NVM_DIR}/nvm.sh" ]]; then
     echo "Installing nvm..."
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+    # PROFILE=/dev/null stops the installer editing shell profiles; lib/zshrc.sh loads nvm
+    curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | PROFILE=/dev/null bash
   fi
 
   # shellcheck disable=SC1090

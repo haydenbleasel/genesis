@@ -82,9 +82,8 @@ cask "font-work-sans"
 mas "DaisyDisk",     id: 411643860
 mas "Final Cut Pro", id: 424389933
 mas "Flighty",       id: 1358823008
-mas "HandMirror",    id: 1502839586
+mas "Hand Mirror",   id: 1502839586
 mas "Klack",         id: 6446206067
-mas "MyMind",        id: 1532801185
 mas "Shazam",        id: 897118787
 mas "Tripsy",        id: 1429967544
 mas "Xcode",         id: 497799835

@@ -22,7 +22,10 @@ configure_dock() {
   fi
 
   echo "Configuring Dock..."
-  dockutil --remove all --no-restart
+  if ! dockutil --remove all --no-restart; then
+    echo "Skipping Dock configuration; could not clear the existing Dock"
+    return
+  fi
 
   local app_path
   for app_path in "${dock_items[@]}"; do
@@ -31,7 +34,9 @@ configure_dock() {
       continue
     fi
 
-    dockutil --add "${app_path}" --no-restart
+    if ! dockutil --add "${app_path}" --no-restart; then
+      echo "Failed to add ${app_path} to the Dock; continuing"
+    fi
   done
 
   killall Dock >/dev/null 2>&1 || true

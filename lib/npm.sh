@@ -17,6 +17,8 @@ install_npm_packages() {
       continue
     fi
 
-    npm install -g "${package}"
+    if ! npm install -g "${package}"; then
+      echo "Failed to install ${package}; continuing"
+    fi
   done
 }

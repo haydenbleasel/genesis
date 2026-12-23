@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 # shellcheck shell=bash
 
+# Writes through the existing file rather than replacing it, so symlinks and
+# permissions are preserved.
+replace_file_contents() {
+  local source_path="$1"
+  local target_path="$2"
+
+  cat "${source_path}" > "${target_path}"
+  rm -f "${source_path}"
+}
+
 ensure_oh_my_zsh_git_plugin() {
   local zshrc_path="$1"
 
@@ -9,14 +19,26 @@ ensure_oh_my_zsh_git_plugin() {
     return
   fi
 
-  local plugins_line=""
-  plugins_line="$(grep -E '^[[:space:]]*plugins=\(' "${zshrc_path}" || true)"
+  if grep -qE '^[[:space:]]*plugins=\(' "${zshrc_path}"; then
+    # Flatten the array (which may span lines), ignoring comments
+    local plugin_contents
+    plugin_contents="$(awk '
+      !in_array && /^[[:space:]]*plugins=\(/ {
+        in_array = 1
+        sub(/^[[:space:]]*plugins=\(/, "")
+      }
+      in_array {
+        sub(/#.*/, "")
+        closed = sub(/\).*/, "")
+        gsub(/[[:space:]]+/, " ")
+        printf " %s ", $0
+        if (closed) {
+          exit
+        }
+      }
+    ' "${zshrc_path}")"
 
-  if [[ -n "${plugins_line}" ]]; then
-    local plugin_contents="${plugins_line#*\(}"
-    plugin_contents="${plugin_contents%\)*}"
-
-    if [[ " ${plugin_contents} " == *" git "* ]]; then
+    if [[ "${plugin_contents}" == *" git "* ]]; then
       echo "Skipping Oh My Zsh plugin config; git is already enabled"
       return
     fi
@@ -25,11 +47,15 @@ ensure_oh_my_zsh_git_plugin() {
     plugins_tmp_file="$(mktemp)"
 
     if awk '
-      BEGIN {
-        updated = 0
+      !updated && /^[[:space:]]*plugins=\(/ {
+        in_array = 1
       }
-      /^[[:space:]]*plugins=\(/ && updated == 0 {
-        if (sub(/\)[[:space:]]*$/, " git)")) {
+      in_array {
+        code = $0
+        sub(/#.*/, "", code)
+        if (code ~ /\)/) {
+          sub(/\)/, " git)")
+          in_array = 0
           updated = 1
         }
       }
@@ -37,12 +63,12 @@ ensure_oh_my_zsh_git_plugin() {
         print
       }
       END {
-        if (updated == 0) {
+        if (!updated) {
           exit 1
         }
       }
     ' "${zshrc_path}" > "${plugins_tmp_file}"; then
-      mv "${plugins_tmp_file}" "${zshrc_path}"
+      replace_file_contents "${plugins_tmp_file}" "${zshrc_path}"
       echo "Enabled Oh My Zsh git plugin"
     else
       rm -f "${plugins_tmp_file}"
@@ -71,7 +97,7 @@ ensure_oh_my_zsh_git_plugin() {
       }
     }
   ' "${zshrc_path}" > "${source_tmp_file}"; then
-    mv "${source_tmp_file}" "${zshrc_path}"
+    replace_file_contents "${source_tmp_file}" "${zshrc_path}"
     echo "Enabled Oh My Zsh git plugin"
   else
     rm -f "${source_tmp_file}"
@@ -90,12 +116,17 @@ ensure_genesis_zshrc_block() {
 
   # Trailing blank lines are buffered and dropped at EOF so the blank line
   # printed before the start marker does not accumulate across reruns.
-  awk -v start="${start_marker}" -v end="${end_marker}" '
+  # Exits non-zero on an unterminated block, which would otherwise swallow
+  # everything after the start marker.
+  if ! awk -v start="${start_marker}" -v end="${end_marker}" '
     BEGIN {
       in_block = 0
       pending = 0
     }
     index($0, start) == 1 {
+      if (in_block) {
+        exit 1
+      }
       in_block = 1
       next
     }
@@ -114,7 +145,16 @@ ensure_genesis_zshrc_block() {
       pending = 0
       print
     }
-  ' "${zshrc_path}" > "${tmp_file}"
+    END {
+      if (in_block) {
+        exit 1
+      }
+    }
+  ' "${zshrc_path}" > "${tmp_file}"; then
+    rm -f "${tmp_file}"
+    echo "Skipping ${zshrc_path} update; found \"${start_marker}\" without a matching \"${end_marker}\" (fix it manually, then rerun Genesis)"
+    return
+  fi
 
   cat <<EOF >> "${tmp_file}"
 
@@ -138,14 +178,13 @@ alias ....='../../..'
 alias .....='../../../..'
 alias ......='../../../../..'
 
-# Other alias'
+# Other aliases
 alias lfg="claude --dangerously-skip-permissions"
-alias code="/opt/homebrew/bin/code"
 alias update="brew update && brew upgrade"
 ${end_marker}
 EOF
 
-  mv "${tmp_file}" "${zshrc_path}"
+  replace_file_contents "${tmp_file}" "${zshrc_path}"
 }
 
 configure_zshrc() {
