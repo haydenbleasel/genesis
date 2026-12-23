@@ -9,7 +9,6 @@ source "${SCRIPT_DIR}/lib/nvm.sh"
 source "${SCRIPT_DIR}/lib/bundle.sh"
 source "${SCRIPT_DIR}/lib/claude.sh"
 source "${SCRIPT_DIR}/lib/npm.sh"
-source "${SCRIPT_DIR}/lib/skills.sh"
 source "${SCRIPT_DIR}/lib/vscode.sh"
 source "${SCRIPT_DIR}/lib/defaults.sh"
 source "${SCRIPT_DIR}/lib/dock.sh"
@@ -24,7 +23,6 @@ main() {
   install_bundle
   install_claude_code
   install_npm_packages
-  install_skills
   install_vscode_extensions
   configure_defaults
   configure_dock
