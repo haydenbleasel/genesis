@@ -16,6 +16,13 @@ configure_defaults() {
   # Dock: hide recent applications
   defaults write com.apple.dock show-recents -bool false
 
+  # Dock: disable all hot corners (1 = no action)
+  local corner
+  for corner in tl tr bl br; do
+    defaults write com.apple.dock "wvous-${corner}-corner" -int 1
+    defaults write com.apple.dock "wvous-${corner}-modifier" -int 0
+  done
+
   # Trackpad: max tracking speed
   defaults write NSGlobalDomain com.apple.trackpad.scaling -float 3
 
